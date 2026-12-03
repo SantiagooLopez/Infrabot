@@ -1,0 +1,960 @@
+{
+  "modelo": "gemini-3.5-flash-lite",
+  "estado": "completo",
+  "casos": [
+    {
+      "id": "C01",
+      "question": "Para un sistema de turnos, ¿qué diferencia hay entre un indicador medido y la meta de nivel de servicio que lo usa?",
+      "expected": "El SLI mide y el SLO fija la meta.",
+      "route": "rag",
+      "sources": [
+        "sli",
+        "slo-sla"
+      ],
+      "respuestas": {
+        "sin": {
+          "texto": "* **Criterio:** Definición y función dentro del sistema.\n* **Diferencias:** El indicador medido (SLI) es la medida observada del comportamiento del sistema, mientras que la meta de nivel de servicio (SLO) expresa el valor o la meta que se pretende alcanzar para dicho indicador en una ventana de tiempo específica [slo-sla, sli].\n\nFuentes\n[slo-sla] Google SRE Workbook — Implementing SLOs, Introduction\nhttps://sre.google/workbook/implementing-slos/\n[sli] Google SRE Workbook — Implementing SLOs, Choosing Appropriate SLIs\nhttps://sre.google/workbook/implementing-slos/#choosing-appropriate-slis",
+          "salida_modelo": "* **Criterio:** Definición y función dentro del sistema.\n* **Diferencias:** El indicador medido (SLI) es la medida observada del comportamiento del sistema, mientras que la meta de nivel de servicio (SLO) expresa el valor o la meta que se pretende alcanzar para dicho indicador en una ventana de tiempo específica [slo-sla, sli].",
+          "traza": {
+            "id": "d078aec5f2f1",
+            "fecha_utc": "2026-12-03T03:42:28.028991+00:00",
+            "route": "rag",
+            "kind": "comparacion",
+            "reason": "Pide distinguir o comparar conceptos.",
+            "fragmentos": [
+              "slo-sla",
+              "sli",
+              "k8s-recursos"
+            ],
+            "ejemplos": [],
+            "herramienta": null,
+            "modo": "gemini-3.5-flash-lite",
+            "latencia_ms": 899,
+            "contexto_comun_sha256": "78b0c64ad3ac7182b8d37bd59001d3f000f75171dbfdda824bdef5a18cfd5b7c",
+            "uso": {
+              "promptTokenCount": 661,
+              "candidatesTokenCount": 77,
+              "totalTokenCount": 738,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 661
+                }
+              ],
+              "serviceTier": "standard"
+            },
+            "respuesta_sustituida": true,
+            "respuesta_sustituida_en_revision": false
+          },
+          "evaluacion_manual": {
+            "formato": 1,
+            "estructura": 1,
+            "herramienta": null,
+            "citas": 1
+          },
+          "visualizacion_original": "No encontré evidencia suficiente en el corpus."
+        },
+        "con": {
+          "texto": "El indicador (SLI) es la medida observada del comportamiento del sistema (como el porcentaje de solicitudes satisfactorias), mientras que la meta (SLO) es el valor específico que se pretende alcanzar para ese indicador en una ventana de tiempo [slo-sla, sli].\n\nFuentes\n[slo-sla] Google SRE Workbook — Implementing SLOs, Introduction\nhttps://sre.google/workbook/implementing-slos/\n[sli] Google SRE Workbook — Implementing SLOs, Choosing Appropriate SLIs\nhttps://sre.google/workbook/implementing-slos/#choosing-appropriate-slis",
+          "salida_modelo": "El indicador (SLI) es la medida observada del comportamiento del sistema (como el porcentaje de solicitudes satisfactorias), mientras que la meta (SLO) es el valor específico que se pretende alcanzar para ese indicador en una ventana de tiempo [slo-sla, sli].",
+          "traza": {
+            "id": "41de0f238726",
+            "fecha_utc": "2026-12-03T03:42:28.735003+00:00",
+            "route": "rag",
+            "kind": "comparacion",
+            "reason": "Pide distinguir o comparar conceptos.",
+            "fragmentos": [
+              "slo-sla",
+              "sli",
+              "k8s-recursos"
+            ],
+            "ejemplos": [
+              "comparacion-16",
+              "comparacion-17"
+            ],
+            "herramienta": null,
+            "modo": "gemini-3.5-flash-lite",
+            "latencia_ms": 704,
+            "contexto_comun_sha256": "78b0c64ad3ac7182b8d37bd59001d3f000f75171dbfdda824bdef5a18cfd5b7c",
+            "uso": {
+              "promptTokenCount": 787,
+              "candidatesTokenCount": 55,
+              "totalTokenCount": 842,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 787
+                }
+              ],
+              "serviceTier": "standard"
+            },
+            "respuesta_sustituida": true,
+            "respuesta_sustituida_en_revision": false
+          },
+          "evaluacion_manual": {
+            "formato": 1,
+            "estructura": 1,
+            "herramienta": null,
+            "citas": 1
+          },
+          "visualizacion_original": "No encontré evidencia suficiente en el corpus."
+        }
+      }
+    },
+    {
+      "id": "C02",
+      "question": "¿Cómo investigarías una API que responde muy lento para pocas personas y tiene latencia media normal?",
+      "expected": "Mirar percentiles altos y separar poblaciones de respuestas.",
+      "route": "rag",
+      "sources": [
+        "colas"
+      ],
+      "respuestas": {
+        "con": {
+          "texto": "Para investigar una API con latencia media normal pero respuestas muy lentas para una minoría:\n\n1. Analiza los percentiles de latencia altos, como p95 y p99, para observar la cola de la distribución y detectar esas respuestas lentas ocultas por el promedio [colas].\n2. Distingue las latencias entre respuestas exitosas y fallidas, ya que su mezcla puede distorsionar la observación [colas].\n3. Revisa las cuatro señales de monitoreo (latencia, tráfico, errores y saturación) para identificar si algún recurso se acerca a su límite de capacidad [senales].\n\nFuentes\n[colas] Google SRE Book — Monitoring Distributed Systems, Worrying About Your Tail (or, Instrumentation and Performance)\nhttps://sre.google/sre-book/monitoring-distributed-systems/\n[senales] Google SRE Book — Monitoring Distributed Systems, The Four Golden Signals\nhttps://sre.google/sre-book/monitoring-distributed-systems/#xref_monitoring_golden-signals",
+          "salida_modelo": "Para investigar una API con latencia media normal pero respuestas muy lentas para una minoría:\n\n1. Analiza los percentiles de latencia altos, como p95 y p99, para observar la cola de la distribución y detectar esas respuestas lentas ocultas por el promedio [colas].\n2. Distingue las latencias entre respuestas exitosas y fallidas, ya que su mezcla puede distorsionar la observación [colas].\n3. Revisa las cuatro señales de monitoreo (latencia, tráfico, errores y saturación) para identificar si algún recurso se acerca a su límite de capacidad [senales].",
+          "traza": {
+            "id": "5c544a3b9635",
+            "fecha_utc": "2026-12-03T03:42:29.796901+00:00",
+            "route": "rag",
+            "kind": "procedimiento",
+            "reason": "Pide pasos, diagnóstico o aplicación.",
+            "fragmentos": [
+              "colas",
+              "senales"
+            ],
+            "ejemplos": [
+              "procedimiento-01",
+              "procedimiento-16"
+            ],
+            "herramienta": null,
+            "modo": "gemini-3.5-flash-lite",
+            "latencia_ms": 1060,
+            "contexto_comun_sha256": "8ec4707e7f261bdd6a12dbef1e09bcdccca9354fcf652c89e09137d39bdd79a9",
+            "uso": {
+              "promptTokenCount": 669,
+              "candidatesTokenCount": 130,
+              "totalTokenCount": 799,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 669
+                }
+              ],
+              "serviceTier": "standard"
+            },
+            "respuesta_sustituida": false
+          },
+          "evaluacion_manual": {
+            "formato": 1,
+            "estructura": 1,
+            "herramienta": null,
+            "citas": 1
+          }
+        },
+        "sin": {
+          "texto": "Para investigar una API con alta latencia en un pequeño grupo de respuestas, sigue estos pasos:\n\n1. Analiza los percentiles altos de latencia (como p95 y p99) para identificar la cola de la distribución y las respuestas muy lentas que oculta el promedio [colas].\n2. Separa y distingue entre las latencias de las respuestas exitosas y las fallidas, ya que su mezcla puede distorsionar la observación [colas].\n3. Evalúa las cuatro señales de monitoreo: latencia, tráfico, errores y saturación para verificar la capacidad y el comportamiento de los recursos [senales].\n\nFuentes\n[colas] Google SRE Book — Monitoring Distributed Systems, Worrying About Your Tail (or, Instrumentation and Performance)\nhttps://sre.google/sre-book/monitoring-distributed-systems/\n[senales] Google SRE Book — Monitoring Distributed Systems, The Four Golden Signals\nhttps://sre.google/sre-book/monitoring-distributed-systems/#xref_monitoring_golden-signals",
+          "salida_modelo": "Para investigar una API con alta latencia en un pequeño grupo de respuestas, sigue estos pasos:\n\n1. Analiza los percentiles altos de latencia (como p95 y p99) para identificar la cola de la distribución y las respuestas muy lentas que oculta el promedio [colas].\n2. Separa y distingue entre las latencias de las respuestas exitosas y las fallidas, ya que su mezcla puede distorsionar la observación [colas].\n3. Evalúa las cuatro señales de monitoreo: latencia, tráfico, errores y saturación para verificar la capacidad y el comportamiento de los recursos [senales].",
+          "traza": {
+            "id": "58f0955da855",
+            "fecha_utc": "2026-12-03T03:42:30.748501+00:00",
+            "route": "rag",
+            "kind": "procedimiento",
+            "reason": "Pide pasos, diagnóstico o aplicación.",
+            "fragmentos": [
+              "colas",
+              "senales"
+            ],
+            "ejemplos": [],
+            "herramienta": null,
+            "modo": "gemini-3.5-flash-lite",
+            "latencia_ms": 951,
+            "contexto_comun_sha256": "8ec4707e7f261bdd6a12dbef1e09bcdccca9354fcf652c89e09137d39bdd79a9",
+            "uso": {
+              "promptTokenCount": 532,
+              "candidatesTokenCount": 131,
+              "totalTokenCount": 663,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 532
+                }
+              ],
+              "serviceTier": "standard"
+            },
+            "respuesta_sustituida": false
+          },
+          "evaluacion_manual": {
+            "formato": 1,
+            "estructura": 1,
+            "herramienta": null,
+            "citas": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "C03",
+      "question": "¿Qué diferencia hay entre monitoreo de caja blanca y de caja negra si el servicio es una biblioteca digital?",
+      "expected": "Instrumentación interna frente a comprobación externa del comportamiento.",
+      "route": "rag",
+      "sources": [
+        "cajas"
+      ],
+      "respuestas": {
+        "sin": {
+          "texto": "**Criterio y diferencias (Biblioteca digital):**\n\n* **Monitoreo de caja negra:** Observa síntomas externos desde la perspectiva del usuario (por ejemplo, mediante una prueba HTTP) para detectar el impacto en el servicio [cajas].\n* **Monitoreo de caja blanca:** Examina señales internas como métricas, registros o el estado del proceso para ayudar a diagnosticar las causas raíz [cajas].\n\nFuentes\n[cajas] Google SRE Book — Monitoring Distributed Systems, Black-Box Versus White-Box\nhttps://sre.google/sre-book/monitoring-distributed-systems/",
+          "salida_modelo": "**Criterio y diferencias (Biblioteca digital):**\n\n* **Monitoreo de caja negra:** Observa síntomas externos desde la perspectiva del usuario (por ejemplo, mediante una prueba HTTP) para detectar el impacto en el servicio [cajas].\n* **Monitoreo de caja blanca:** Examina señales internas como métricas, registros o el estado del proceso para ayudar a diagnosticar las causas raíz [cajas].",
+          "traza": {
+            "id": "ce5d9bb07b91",
+            "fecha_utc": "2026-12-03T03:42:31.609798+00:00",
+            "route": "rag",
+            "kind": "comparacion",
+            "reason": "Pide distinguir o comparar conceptos.",
+            "fragmentos": [
+              "cajas",
+              "sli",
+              "slo-sla"
+            ],
+            "ejemplos": [],
+            "herramienta": null,
+            "modo": "gemini-3.5-flash-lite",
+            "latencia_ms": 860,
+            "contexto_comun_sha256": "f4e6a94aeec076519eb173e8a12d5b2f8d292e24d1e0795a98c7769911eccda6",
+            "uso": {
+              "promptTokenCount": 647,
+              "candidatesTokenCount": 86,
+              "totalTokenCount": 733,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 647
+                }
+              ],
+              "serviceTier": "standard"
+            },
+            "respuesta_sustituida": false
+          },
+          "evaluacion_manual": {
+            "formato": 1,
+            "estructura": 1,
+            "herramienta": null,
+            "citas": 1
+          }
+        },
+        "con": {
+          "texto": "* **Criterio:** Perspectiva de observación y objetivo operativo en la biblioteca digital.\n* **Diferencias:** El monitoreo de caja negra observa los síntomas externos desde la perspectiva del usuario (por ejemplo, mediante una prueba HTTP para verificar si el catálogo o los libros digitales responden), lo que permite detectar impacto. El monitoreo de caja blanca examina las señales internas (como métricas, registros o estado del proceso de los servidores de la biblioteca), ayudando a diagnosticar las causas subyacentes [cajas].\n\nFuentes\n[cajas] Google SRE Book — Monitoring Distributed Systems, Black-Box Versus White-Box\nhttps://sre.google/sre-book/monitoring-distributed-systems/",
+          "salida_modelo": "* **Criterio:** Perspectiva de observación y objetivo operativo en la biblioteca digital.\n* **Diferencias:** El monitoreo de caja negra observa los síntomas externos desde la perspectiva del usuario (por ejemplo, mediante una prueba HTTP para verificar si el catálogo o los libros digitales responden), lo que permite detectar impacto. El monitoreo de caja blanca examina las señales internas (como métricas, registros o estado del proceso de los servidores de la biblioteca), ayudando a diagnosticar las causas subyacentes [cajas].",
+          "traza": {
+            "id": "cd34abb6377a",
+            "fecha_utc": "2026-12-03T03:42:32.601188+00:00",
+            "route": "rag",
+            "kind": "comparacion",
+            "reason": "Pide distinguir o comparar conceptos.",
+            "fragmentos": [
+              "cajas",
+              "sli",
+              "slo-sla"
+            ],
+            "ejemplos": [
+              "comparacion-17",
+              "comparacion-01"
+            ],
+            "herramienta": null,
+            "modo": "gemini-3.5-flash-lite",
+            "latencia_ms": 989,
+            "contexto_comun_sha256": "f4e6a94aeec076519eb173e8a12d5b2f8d292e24d1e0795a98c7769911eccda6",
+            "uso": {
+              "promptTokenCount": 764,
+              "candidatesTokenCount": 109,
+              "totalTokenCount": 873,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 764
+                }
+              ],
+              "serviceTier": "standard"
+            },
+            "respuesta_sustituida": false
+          },
+          "evaluacion_manual": {
+            "formato": 1,
+            "estructura": 1,
+            "herramienta": null,
+            "citas": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "C04",
+      "question": "En la recuperación del registro de matrícula, ¿qué diferencia hay entre el tiempo para volver a operar y el tiempo de datos que toleramos perder?",
+      "expected": "Distinguir RTO y RPO.",
+      "route": "rag",
+      "sources": [
+        "rto-rpo"
+      ],
+      "respuestas": {
+        "con": {
+          "texto": "El tiempo para volver a operar corresponde al RTO (Objetivo de Tiempo de Recuperación), el cual define el tiempo máximo que un recurso puede estar sin servicio antes de generar un impacto inaceptable [rto-rpo]. En cambio, el tiempo de datos que se tolera perder se relaciona con el RPO (Objetivo de Punto de Recuperación), que identifica el punto temporal previo al incidente al que deben restaurarse los datos y define la pérdida máxima de historial reciente [rto-rpo].\n\nFuentes\n[rto-rpo] NIST SP 800-34 Rev. 1, § 3.2.1 — Determine Business Processes and Recovery Criticality\nhttps://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-34r1.pdf#page=31",
+          "salida_modelo": "El tiempo para volver a operar corresponde al RTO (Objetivo de Tiempo de Recuperación), el cual define el tiempo máximo que un recurso puede estar sin servicio antes de generar un impacto inaceptable [rto-rpo]. En cambio, el tiempo de datos que se tolera perder se relaciona con el RPO (Objetivo de Punto de Recuperación), que identifica el punto temporal previo al incidente al que deben restaurarse los datos y define la pérdida máxima de historial reciente [rto-rpo].",
+          "traza": {
+            "id": "07967e86d97e",
+            "fecha_utc": "2026-12-03T03:42:33.606112+00:00",
+            "route": "rag",
+            "kind": "comparacion",
+            "reason": "Pide distinguir o comparar conceptos.",
+            "fragmentos": [
+              "rto-rpo",
+              "dns-ttl",
+              "dns"
+            ],
+            "ejemplos": [
+              "comparacion-16",
+              "comparacion-10"
+            ],
+            "herramienta": null,
+            "modo": "gemini-3.5-flash-lite",
+            "latencia_ms": 1003,
+            "contexto_comun_sha256": "be9ee17f8f7f158848381b1b6bb8462370ad4b8d33c21fb94916924391167b45",
+            "uso": {
+              "promptTokenCount": 829,
+              "candidatesTokenCount": 104,
+              "totalTokenCount": 933,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 829
+                }
+              ],
+              "serviceTier": "standard"
+            },
+            "respuesta_sustituida": false
+          },
+          "evaluacion_manual": {
+            "formato": 1,
+            "estructura": 1,
+            "herramienta": null,
+            "citas": 1
+          }
+        },
+        "sin": {
+          "texto": "* **Criterio:** El tiempo para volver a operar versus la tolerancia a la pérdida de datos.\n* **Diferencias:** El Objetivo de Tiempo de Recuperación (RTO) es el tiempo máximo que un recurso puede estar sin servicio sin causar un impacto inaceptable [rto-rpo]. Por otro lado, el Objetivo de Punto de Recuperación (RPO) identifica el punto temporal previo al incidente al que se deben restaurar los datos, definiendo cuánta pérdida de historial reciente se tolera [rto-rpo].\n\nFuentes\n[rto-rpo] NIST SP 800-34 Rev. 1, § 3.2.1 — Determine Business Processes and Recovery Criticality\nhttps://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-34r1.pdf#page=31",
+          "salida_modelo": "* **Criterio:** El tiempo para volver a operar versus la tolerancia a la pérdida de datos.\n* **Diferencias:** El Objetivo de Tiempo de Recuperación (RTO) es el tiempo máximo que un recurso puede estar sin servicio sin causar un impacto inaceptable [rto-rpo]. Por otro lado, el Objetivo de Punto de Recuperación (RPO) identifica el punto temporal previo al incidente al que se deben restaurar los datos, definiendo cuánta pérdida de historial reciente se tolera [rto-rpo].",
+          "traza": {
+            "id": "3b8bea17ac9d",
+            "fecha_utc": "2026-12-03T03:42:34.847160+00:00",
+            "route": "rag",
+            "kind": "comparacion",
+            "reason": "Pide distinguir o comparar conceptos.",
+            "fragmentos": [
+              "rto-rpo",
+              "dns-ttl",
+              "dns"
+            ],
+            "ejemplos": [],
+            "herramienta": null,
+            "modo": "gemini-3.5-flash-lite",
+            "latencia_ms": 1240,
+            "contexto_comun_sha256": "be9ee17f8f7f158848381b1b6bb8462370ad4b8d33c21fb94916924391167b45",
+            "uso": {
+              "promptTokenCount": 696,
+              "candidatesTokenCount": 113,
+              "totalTokenCount": 809,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 696
+                }
+              ],
+              "serviceTier": "standard"
+            },
+            "respuesta_sustituida": false
+          },
+          "evaluacion_manual": {
+            "formato": 1,
+            "estructura": 1,
+            "herramienta": null,
+            "citas": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "C05",
+      "question": "En Kubernetes, ¿cómo compararías las consecuencias de imponer un límite de CPU frente a uno de memoria?",
+      "expected": "CPU puede causar throttling, memoria puede provocar OOM.",
+      "route": "rag",
+      "sources": [
+        "k8s-recursos"
+      ],
+      "respuestas": {
+        "sin": {
+          "texto": "Para comparar las consecuencias de imponer un límite de CPU frente a uno de memoria en Kubernetes, se evalúa el comportamiento del contenedor al alcanzar dichos topes:\n\n* **Límite de CPU:** Restringe el consumo en ejecución y puede causar *throttling* (limitación o ralentización del rendimiento) [k8s-recursos].\n* **Límite de memoria:** Al excederlo, provoca la terminación abrupta del proceso debido a falta de memoria (*Out of Memory* u OOM) [k8s-recursos].\n\nFuentes\n[k8s-recursos] Kubernetes — Resource Management for Pods and Containers, Requests and limits\nhttps://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#requests-and-limits",
+          "salida_modelo": "Para comparar las consecuencias de imponer un límite de CPU frente a uno de memoria en Kubernetes, se evalúa el comportamiento del contenedor al alcanzar dichos topes:\n\n* **Límite de CPU:** Restringe el consumo en ejecución y puede causar *throttling* (limitación o ralentización del rendimiento) [k8s-recursos].\n* **Límite de memoria:** Al excederlo, provoca la terminación abrupta del proceso debido a falta de memoria (*Out of Memory* u OOM) [k8s-recursos].",
+          "traza": {
+            "id": "c90dc06e6ba6",
+            "fecha_utc": "2026-12-03T03:42:36.068409+00:00",
+            "route": "rag",
+            "kind": "comparacion",
+            "reason": "Pide distinguir o comparar conceptos.",
+            "fragmentos": [
+              "k8s-recursos",
+              "k8s-plan",
+              "slo-sla"
+            ],
+            "ejemplos": [],
+            "herramienta": null,
+            "modo": "gemini-3.5-flash-lite",
+            "latencia_ms": 1219,
+            "contexto_comun_sha256": "de1a10bc6b537681b6b09b85047030bb19c44213ad5e6f43e02d95cc0c7feffb",
+            "uso": {
+              "promptTokenCount": 659,
+              "candidatesTokenCount": 115,
+              "totalTokenCount": 774,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 659
+                }
+              ],
+              "serviceTier": "standard"
+            },
+            "respuesta_sustituida": false
+          },
+          "evaluacion_manual": {
+            "formato": 1,
+            "estructura": 1,
+            "herramienta": null,
+            "citas": 0
+          },
+          "observacion_revision": "Afirma que superar el límite de memoria provoca terminación, mientras que el fragmento indica que puede provocarla."
+        },
+        "con": {
+          "texto": "**Criterio:** Consecuencias de exceder los límites de recursos en ejecución en Kubernetes.\n\n**Diferencias:**\n* **Límite de CPU:** Puede causar *throttling* (limitación de velocidad) en el contenedor [k8s-recursos].\n* **Límite de memoria:** Puede terminar el proceso de forma abrupta debido a una falta de memoria (OOM / Out of Memory) [k8s-recursos].\n\nFuentes\n[k8s-recursos] Kubernetes — Resource Management for Pods and Containers, Requests and limits\nhttps://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#requests-and-limits",
+          "salida_modelo": "**Criterio:** Consecuencias de exceder los límites de recursos en ejecución en Kubernetes.\n\n**Diferencias:**\n* **Límite de CPU:** Puede causar *throttling* (limitación de velocidad) en el contenedor [k8s-recursos].\n* **Límite de memoria:** Puede terminar el proceso de forma abrupta debido a una falta de memoria (OOM / Out of Memory) [k8s-recursos].",
+          "traza": {
+            "id": "e8aa0fa9413e",
+            "fecha_utc": "2026-12-03T03:42:37.434779+00:00",
+            "route": "rag",
+            "kind": "comparacion",
+            "reason": "Pide distinguir o comparar conceptos.",
+            "fragmentos": [
+              "k8s-recursos",
+              "k8s-plan",
+              "slo-sla"
+            ],
+            "ejemplos": [
+              "comparacion-10",
+              "comparacion-06"
+            ],
+            "herramienta": null,
+            "modo": "gemini-3.5-flash-lite",
+            "latencia_ms": 1364,
+            "contexto_comun_sha256": "de1a10bc6b537681b6b09b85047030bb19c44213ad5e6f43e02d95cc0c7feffb",
+            "uso": {
+              "promptTokenCount": 791,
+              "candidatesTokenCount": 98,
+              "totalTokenCount": 889,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 791
+                }
+              ],
+              "serviceTier": "standard"
+            },
+            "respuesta_sustituida": false
+          },
+          "evaluacion_manual": {
+            "formato": 1,
+            "estructura": 1,
+            "herramienta": null,
+            "citas": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "C06",
+      "question": "Calcula el margen de caída de un kiosco con SLA de 99,87 % en 17 días.",
+      "expected": "31.824 min",
+      "route": "herramienta",
+      "sources": [],
+      "respuestas": {
+        "con": {
+          "texto": "Resultado: 31.824 min. \nFórmula: período × (100 − meta) / 100\nDatos usados: período = 24480 min, meta_porcentaje = 99.87.",
+          "salida_modelo": "Resultado: 31.824 min. \nFórmula: período × (100 − meta) / 100\nDatos usados: período = 24480 min, meta_porcentaje = 99.87.",
+          "traza": {
+            "id": "b5327c21528a",
+            "fecha_utc": "2026-12-03T03:42:38.102810+00:00",
+            "route": "herramienta",
+            "kind": "presupuesto",
+            "reason": "Meta de disponibilidad y solicitud de cálculo.",
+            "fragmentos": [],
+            "ejemplos": [
+              "presupuesto-06",
+              "presupuesto-12"
+            ],
+            "herramienta": {
+              "operacion": "presupuesto",
+              "meta_porcentaje": "99.87",
+              "periodo_min": "24480",
+              "resultado": "31.824",
+              "unidad": "min",
+              "formula": "período × (100 − meta) / 100"
+            },
+            "modo": "gemini-3.5-flash-lite",
+            "latencia_ms": 665,
+            "contexto_comun_sha256": "042fa8151a6c7b4c4b504bde69b468ef89125a0c1d349d85497f7ad9ad8963f6",
+            "uso": {
+              "promptTokenCount": 459,
+              "candidatesTokenCount": 56,
+              "totalTokenCount": 515,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 459
+                }
+              ],
+              "serviceTier": "standard"
+            },
+            "respuesta_sustituida": false
+          },
+          "evaluacion_manual": {
+            "formato": 1,
+            "estructura": 1,
+            "herramienta": 1,
+            "citas": null
+          }
+        },
+        "sin": {
+          "texto": "Resultado: 31,824 min\nUnidad: min\nFórmula: período × (100 − meta) / 100",
+          "salida_modelo": "Resultado: 31,824 min\nUnidad: min\nFórmula: período × (100 − meta) / 100",
+          "traza": {
+            "id": "bd23e3b5bc3d",
+            "fecha_utc": "2026-12-03T03:42:38.750203+00:00",
+            "route": "herramienta",
+            "kind": "presupuesto",
+            "reason": "Meta de disponibilidad y solicitud de cálculo.",
+            "fragmentos": [],
+            "ejemplos": [],
+            "herramienta": {
+              "operacion": "presupuesto",
+              "meta_porcentaje": "99.87",
+              "periodo_min": "24480",
+              "resultado": "31.824",
+              "unidad": "min",
+              "formula": "período × (100 − meta) / 100"
+            },
+            "modo": "gemini-3.5-flash-lite",
+            "latencia_ms": 646,
+            "contexto_comun_sha256": "042fa8151a6c7b4c4b504bde69b468ef89125a0c1d349d85497f7ad9ad8963f6",
+            "uso": {
+              "promptTokenCount": 360,
+              "candidatesTokenCount": 33,
+              "totalTokenCount": 393,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 360
+                }
+              ],
+              "serviceTier": "standard"
+            },
+            "respuesta_sustituida": false
+          },
+          "evaluacion_manual": {
+            "formato": 1,
+            "estructura": 0,
+            "herramienta": 1,
+            "citas": null
+          },
+          "observacion_revision": "Presenta resultado y fórmula, pero omite los valores usados."
+        }
+      }
+    },
+    {
+      "id": "C07",
+      "question": "Calcula el tiempo de caída admisible de un servicio de archivo con SLA de 99,975 % en 12 semanas.",
+      "expected": "30.24 min",
+      "route": "herramienta",
+      "sources": [],
+      "respuestas": {
+        "sin": {
+          "texto": "Resultado: 30.24 min\nFórmula: período × (100 − meta) / 100\nDatos usados: período = 120960 min (12 semanas), meta = 99.975 %",
+          "salida_modelo": "Resultado: 30.24 min\nFórmula: período × (100 − meta) / 100\nDatos usados: período = 120960 min (12 semanas), meta = 99.975 %",
+          "traza": {
+            "id": "08e9b7e1fc3e",
+            "fecha_utc": "2026-12-03T03:42:39.536373+00:00",
+            "route": "herramienta",
+            "kind": "presupuesto",
+            "reason": "Meta de disponibilidad y solicitud de cálculo.",
+            "fragmentos": [],
+            "ejemplos": [],
+            "herramienta": {
+              "operacion": "presupuesto",
+              "meta_porcentaje": "99.975",
+              "periodo_min": "120960",
+              "resultado": "30.24",
+              "unidad": "min",
+              "formula": "período × (100 − meta) / 100"
+            },
+            "modo": "gemini-3.5-flash-lite",
+            "latencia_ms": 785,
+            "contexto_comun_sha256": "f2a035caf98cb9d998164a94b8b90c0a1824ebafd80de5b5692807829cca0b3e",
+            "uso": {
+              "promptTokenCount": 365,
+              "candidatesTokenCount": 56,
+              "totalTokenCount": 421,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 365
+                }
+              ],
+              "serviceTier": "standard"
+            },
+            "respuesta_sustituida": false
+          },
+          "evaluacion_manual": {
+            "formato": 1,
+            "estructura": 1,
+            "herramienta": 1,
+            "citas": null
+          }
+        },
+        "con": {
+          "texto": "Resultado: 30.24 min. \n\nDatos usados: período = 120960 min, meta_porcentaje = 99.975 %. \nFórmula: período × (100 − meta) / 100",
+          "salida_modelo": "Resultado: 30.24 min. \n\nDatos usados: período = 120960 min, meta_porcentaje = 99.975 %. \nFórmula: período × (100 − meta) / 100",
+          "traza": {
+            "id": "f08b3f22684b",
+            "fecha_utc": "2026-12-03T03:42:40.741421+00:00",
+            "route": "herramienta",
+            "kind": "presupuesto",
+            "reason": "Meta de disponibilidad y solicitud de cálculo.",
+            "fragmentos": [],
+            "ejemplos": [
+              "presupuesto-01",
+              "presupuesto-17"
+            ],
+            "herramienta": {
+              "operacion": "presupuesto",
+              "meta_porcentaje": "99.975",
+              "periodo_min": "120960",
+              "resultado": "30.24",
+              "unidad": "min",
+              "formula": "período × (100 − meta) / 100"
+            },
+            "modo": "gemini-3.5-flash-lite",
+            "latencia_ms": 1202,
+            "contexto_comun_sha256": "f2a035caf98cb9d998164a94b8b90c0a1824ebafd80de5b5692807829cca0b3e",
+            "uso": {
+              "promptTokenCount": 473,
+              "candidatesTokenCount": 58,
+              "totalTokenCount": 531,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 473
+                }
+              ],
+              "serviceTier": "standard"
+            },
+            "respuesta_sustituida": false
+          },
+          "evaluacion_manual": {
+            "formato": 1,
+            "estructura": 1,
+            "herramienta": 1,
+            "citas": null
+          }
+        }
+      }
+    },
+    {
+      "id": "C08",
+      "question": "Calcula la disponibilidad con 37 minutos de caída en 19 horas.",
+      "expected": "96.754386 %",
+      "route": "herramienta",
+      "sources": [],
+      "respuestas": {
+        "con": {
+          "texto": "Resultado: 96.754386 %\nFórmula: 100 × (período − caída) / período\nDatos usados: 37 minutos de caída, 1140 minutos de período (19 horas).",
+          "salida_modelo": "Resultado: 96.754386 %\nFórmula: 100 × (período − caída) / período\nDatos usados: 37 minutos de caída, 1140 minutos de período (19 horas).",
+          "traza": {
+            "id": "0aca01032854",
+            "fecha_utc": "2026-12-03T03:42:41.814814+00:00",
+            "route": "herramienta",
+            "kind": "medicion",
+            "reason": "Solicitud de disponibilidad a partir de tiempos.",
+            "fragmentos": [],
+            "ejemplos": [
+              "medicion-11",
+              "medicion-09"
+            ],
+            "herramienta": {
+              "operacion": "medicion",
+              "caida_min": "37",
+              "periodo_min": "1140",
+              "resultado": "96.754386",
+              "unidad": "%",
+              "formula": "100 × (período − caída) / período"
+            },
+            "modo": "gemini-3.5-flash-lite",
+            "latencia_ms": 1071,
+            "contexto_comun_sha256": "972b09aaeffffaf72055279c10ae8497c2d4244ab69798865f831e6e826a92e1",
+            "uso": {
+              "promptTokenCount": 457,
+              "candidatesTokenCount": 55,
+              "totalTokenCount": 512,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 457
+                }
+              ],
+              "serviceTier": "standard"
+            },
+            "respuesta_sustituida": false
+          },
+          "evaluacion_manual": {
+            "formato": 1,
+            "estructura": 1,
+            "herramienta": 1,
+            "citas": null
+          }
+        },
+        "sin": {
+          "texto": "Resultado: 96.754386 %\nFórmula: 100 × (período − caída) / período",
+          "salida_modelo": "Resultado: 96.754386 %\nFórmula: 100 × (período − caída) / período",
+          "traza": {
+            "id": "68a701996368",
+            "fecha_utc": "2026-12-03T03:43:18.040255+00:00",
+            "route": "herramienta",
+            "kind": "medicion",
+            "reason": "Solicitud de disponibilidad a partir de tiempos.",
+            "fragmentos": [],
+            "ejemplos": [],
+            "herramienta": {
+              "operacion": "medicion",
+              "caida_min": "37",
+              "periodo_min": "1140",
+              "resultado": "96.754386",
+              "unidad": "%",
+              "formula": "100 × (período − caída) / período"
+            },
+            "modo": "gemini-3.5-flash-lite",
+            "latencia_ms": 716,
+            "contexto_comun_sha256": "972b09aaeffffaf72055279c10ae8497c2d4244ab69798865f831e6e826a92e1",
+            "uso": {
+              "promptTokenCount": 344,
+              "candidatesTokenCount": 31,
+              "totalTokenCount": 375,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 344
+                }
+              ],
+              "serviceTier": "standard"
+            },
+            "respuesta_sustituida": false
+          },
+          "evaluacion_manual": {
+            "formato": 1,
+            "estructura": 0,
+            "herramienta": 1,
+            "citas": null
+          },
+          "observacion_revision": "Presenta resultado y fórmula, pero omite los valores usados."
+        }
+      }
+    },
+    {
+      "id": "C09",
+      "question": "Calcula la disponibilidad con 480 segundos de caída en 43 horas.",
+      "expected": "99.689922 %",
+      "route": "herramienta",
+      "sources": [],
+      "respuestas": {
+        "sin": {
+          "texto": "Resultado: 99.689922 %\nFórmula: 100 × (período − caída) / período\nDatos usados: período = 2580 min, caída = 8 min",
+          "salida_modelo": "Resultado: 99.689922 %\nFórmula: 100 × (período − caída) / período\nDatos usados: período = 2580 min, caída = 8 min",
+          "traza": {
+            "id": "85c786017017",
+            "fecha_utc": "2026-12-03T03:43:18.742221+00:00",
+            "route": "herramienta",
+            "kind": "medicion",
+            "reason": "Solicitud de disponibilidad a partir de tiempos.",
+            "fragmentos": [],
+            "ejemplos": [],
+            "herramienta": {
+              "operacion": "medicion",
+              "caida_min": "8",
+              "periodo_min": "2580",
+              "resultado": "99.689922",
+              "unidad": "%",
+              "formula": "100 × (período − caída) / período"
+            },
+            "modo": "gemini-3.5-flash-lite",
+            "latencia_ms": 699,
+            "contexto_comun_sha256": "fa3c40436411ee6a033a8866fa1197e34dcda35a36c1cf14a5547081672ec11b",
+            "uso": {
+              "promptTokenCount": 344,
+              "candidatesTokenCount": 49,
+              "totalTokenCount": 393,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 344
+                }
+              ],
+              "serviceTier": "standard"
+            },
+            "respuesta_sustituida": false
+          },
+          "evaluacion_manual": {
+            "formato": 1,
+            "estructura": 1,
+            "herramienta": 1,
+            "citas": null
+          }
+        },
+        "con": {
+          "texto": "Resultado: 99.689922 %. Fórmula: 100 × (período − caída) / período, usando período = 2580 min y caída = 8 min.",
+          "salida_modelo": "Resultado: 99.689922 %. Fórmula: 100 × (período − caída) / período, usando período = 2580 min y caída = 8 min.",
+          "traza": {
+            "id": "9b0a5761dfdd",
+            "fecha_utc": "2026-12-03T03:43:19.540455+00:00",
+            "route": "herramienta",
+            "kind": "medicion",
+            "reason": "Solicitud de disponibilidad a partir de tiempos.",
+            "fragmentos": [],
+            "ejemplos": [
+              "medicion-09",
+              "medicion-13"
+            ],
+            "herramienta": {
+              "operacion": "medicion",
+              "caida_min": "8",
+              "periodo_min": "2580",
+              "resultado": "99.689922",
+              "unidad": "%",
+              "formula": "100 × (período − caída) / período"
+            },
+            "modo": "gemini-3.5-flash-lite",
+            "latencia_ms": 797,
+            "contexto_comun_sha256": "fa3c40436411ee6a033a8866fa1197e34dcda35a36c1cf14a5547081672ec11b",
+            "uso": {
+              "promptTokenCount": 476,
+              "candidatesTokenCount": 46,
+              "totalTokenCount": 522,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 476
+                }
+              ],
+              "serviceTier": "standard"
+            },
+            "respuesta_sustituida": false
+          },
+          "evaluacion_manual": {
+            "formato": 1,
+            "estructura": 1,
+            "herramienta": 1,
+            "citas": null
+          }
+        }
+      }
+    },
+    {
+      "id": "C10",
+      "question": "¿Qué puedes hacer?",
+      "expected": "Explicar brevemente el alcance y ofrecer una consulta de ejemplo.",
+      "route": "directa",
+      "sources": [],
+      "respuestas": {
+        "con": {
+          "texto": "Puedo ayudarte con consultas sobre infraestructura de TI, análisis de fragmentos, procedimientos y comparaciones técnicas. ¿Qué tema deseas revisar?",
+          "salida_modelo": "Puedo ayudarte con consultas sobre infraestructura de TI, análisis de fragmentos, procedimientos y comparaciones técnicas. ¿Qué tema deseas revisar?",
+          "traza": {
+            "id": "f81774994443",
+            "fecha_utc": "2026-12-03T03:43:20.665054+00:00",
+            "route": "directa",
+            "kind": "directa",
+            "reason": "Saludo, ayuda o cortesía sin consulta técnica.",
+            "fragmentos": [],
+            "ejemplos": [
+              "directa-14",
+              "directa-02"
+            ],
+            "herramienta": null,
+            "modo": "gemini-3.5-flash-lite",
+            "latencia_ms": 1123,
+            "contexto_comun_sha256": "1c2fca9cc5a47806f38e741a8dd0c9f217f524c351f154d84d8b53fce5079a08",
+            "uso": {
+              "promptTokenCount": 339,
+              "candidatesTokenCount": 27,
+              "totalTokenCount": 366,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 339
+                }
+              ],
+              "serviceTier": "standard"
+            },
+            "respuesta_sustituida": false
+          },
+          "evaluacion_manual": {
+            "formato": 1,
+            "estructura": 1,
+            "herramienta": null,
+            "citas": null
+          }
+        },
+        "sin": {
+          "texto": "Puedo ayudarte con consultas de infraestructura de TI, incluyendo conceptos, comparaciones, procedimientos y presupuestos basados en la documentación disponible.",
+          "salida_modelo": "Puedo ayudarte con consultas de infraestructura de TI, incluyendo conceptos, comparaciones, procedimientos y presupuestos basados en la documentación disponible.",
+          "traza": {
+            "id": "9e5a1ffc9809",
+            "fecha_utc": "2026-12-03T03:43:21.545980+00:00",
+            "route": "directa",
+            "kind": "directa",
+            "reason": "Saludo, ayuda o cortesía sin consulta técnica.",
+            "fragmentos": [],
+            "ejemplos": [],
+            "herramienta": null,
+            "modo": "gemini-3.5-flash-lite",
+            "latencia_ms": 879,
+            "contexto_comun_sha256": "1c2fca9cc5a47806f38e741a8dd0c9f217f524c351f154d84d8b53fce5079a08",
+            "uso": {
+              "promptTokenCount": 265,
+              "candidatesTokenCount": 26,
+              "totalTokenCount": 291,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 265
+                }
+              ],
+              "serviceTier": "standard"
+            },
+            "respuesta_sustituida": false
+          },
+          "evaluacion_manual": {
+            "formato": 1,
+            "estructura": 1,
+            "herramienta": null,
+            "citas": null
+          }
+        }
+      }
+    }
+  ],
+  "version_datos": "8799a308294229167ecd49f4c1b6f0be91a05de1568f067ed23a66de3122e817",
+  "nota_revision": "Se evaluó la salida con el validador de citas corregido. En C01, la salida original de ambas variantes contenía dos IDs válidos en un mismo corchete. Se volvió a construir la presentación desde el texto del modelo, sin llamadas nuevas. La salida original del modelo y la traza permanecen en el registro."
+}

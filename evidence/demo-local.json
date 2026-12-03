@@ -1,0 +1,289 @@
+[
+  {
+    "conversacion": 1,
+    "pregunta": "Hola",
+    "respuesta": "Puedo responder sobre infraestructura y calcular disponibilidad. Prueba /sla 99.9 30 dias.",
+    "traza": {
+      "id": "f9581c8f64ff",
+      "fecha_utc": "2026-12-03T03:30:56.624552+00:00",
+      "route": "directa",
+      "kind": "directa",
+      "reason": "Saludo, ayuda o cortesía sin consulta técnica.",
+      "fragmentos": [],
+      "ejemplos": [
+        "directa-01",
+        "directa-04"
+      ],
+      "herramienta": null,
+      "modo": "vista_local",
+      "latencia_ms": 0,
+      "contexto_comun_sha256": "6ed07145b8b94b6c609dcaa319cf4c599bed018313d6f6db98729c5bf7a343fd",
+      "uso": {},
+      "respuesta_sustituida": false
+    }
+  },
+  {
+    "conversacion": 2,
+    "pregunta": "¿Qué es un SLA?",
+    "respuesta": "Un objetivo de nivel de servicio (SLO) expresa el valor que se pretende alcanzar para un SLI en una ventana. Un acuerdo de nivel de servicio (SLA) es un compromiso contractual y puede prever consecuencias cuando se incumple. El SLI es la medida observada, el SLO es la meta y el SLA es el acuerdo. [slo-sla]\n\nFuentes\n[slo-sla] Google SRE Workbook — Implementing SLOs, Introduction\nhttps://sre.google/workbook/implementing-slos/",
+    "traza": {
+      "id": "7b2cdd644346",
+      "fecha_utc": "2026-12-03T03:30:56.625553+00:00",
+      "route": "rag",
+      "kind": "concepto",
+      "reason": "Consulta de contenido o solicitud fuera del corpus.",
+      "fragmentos": [
+        "slo-sla"
+      ],
+      "ejemplos": [
+        "concepto-08",
+        "concepto-11"
+      ],
+      "herramienta": null,
+      "modo": "vista_local",
+      "latencia_ms": 0,
+      "contexto_comun_sha256": "180503497f3613cd917d3318191b48c150e20c84a86ff619f19ec908eba39fe3",
+      "uso": {},
+      "respuesta_sustituida": false
+    },
+    "decision_incorrecta_reproducida": {
+      "respuesta": "Indica la meta, el período y sus unidades. Ejemplo: /sla 99.9 30 dias.",
+      "traza": {
+        "id": "ccb8fe4d5caf",
+        "fecha_utc": "2026-12-03T03:30:56.625553+00:00",
+        "route": "herramienta",
+        "kind": "presupuesto",
+        "reason": "Regla anterior: detectó SLA sin mirar la intención.",
+        "fragmentos": [],
+        "ejemplos": [
+          "presupuesto-09",
+          "presupuesto-17"
+        ],
+        "herramienta": {
+          "error": "Indica la meta, el período y sus unidades. Ejemplo: /sla 99.9 30 dias."
+        },
+        "modo": "vista_local",
+        "latencia_ms": 0,
+        "contexto_comun_sha256": "ecffbf3e4512841aacddc4573532e4070f76cb27d6171fb7fdb030a0ef90d21d",
+        "uso": {},
+        "respuesta_sustituida": false
+      }
+    },
+    "correccion": "Una mención de SLA sin intención de cálculo se dirige a RAG."
+  },
+  {
+    "conversacion": 3,
+    "pregunta": "¿Qué diferencia hay entre RPO y RTO?",
+    "respuesta": "El objetivo de tiempo de recuperación (RTO) expresa el tiempo máximo durante el cual un recurso puede quedar sin servicio antes de un impacto inaceptable. El objetivo de punto de recuperación (RPO) identifica el punto temporal previo al incidente al que deben restaurarse los datos. Un objetivo de pérdida máxima de datos define cuánto historial reciente se puede perder. [rto-rpo]\n\nFuentes\n[rto-rpo] NIST SP 800-34 Rev. 1, § 3.2.1 — Determine Business Processes and Recovery Criticality\nhttps://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-34r1.pdf#page=31",
+    "traza": {
+      "id": "2a38ffd575dd",
+      "fecha_utc": "2026-12-03T03:30:56.626552+00:00",
+      "route": "rag",
+      "kind": "comparacion",
+      "reason": "Pide distinguir o comparar conceptos.",
+      "fragmentos": [
+        "rto-rpo",
+        "dns",
+        "cidr"
+      ],
+      "ejemplos": [
+        "comparacion-01",
+        "comparacion-04"
+      ],
+      "herramienta": null,
+      "modo": "vista_local",
+      "latencia_ms": 0,
+      "contexto_comun_sha256": "41ae023e90705d944129b2108518a934983867182c20d8bc8efdcba16e157747",
+      "uso": {},
+      "respuesta_sustituida": false
+    }
+  },
+  {
+    "conversacion": 4,
+    "pregunta": "¿Cómo revisar los recursos de un Pod que no arranca?",
+    "respuesta": "Al investigar un Pod pendiente por falta de CPU o memoria, compara sus solicitudes con la capacidad asignable y las solicitudes ya comprometidas en cada nodo. Un nodo puede mostrar poco uso instantáneo y aun así no tener capacidad asignable suficiente para el nuevo Pod. [k8s-plan]\n\nFuentes\n[k8s-plan] Kubernetes — Resource Management for Pods and Containers, How Pods with resource requests are scheduled\nhttps://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#how-pods-with-resource-requests-are-scheduled",
+    "traza": {
+      "id": "c5416290ea29",
+      "fecha_utc": "2026-12-03T03:30:56.626552+00:00",
+      "route": "rag",
+      "kind": "procedimiento",
+      "reason": "Pide pasos, diagnóstico o aplicación.",
+      "fragmentos": [
+        "k8s-plan",
+        "bia"
+      ],
+      "ejemplos": [
+        "procedimiento-17",
+        "procedimiento-07"
+      ],
+      "herramienta": null,
+      "modo": "vista_local",
+      "latencia_ms": 0,
+      "contexto_comun_sha256": "7b7b10455fd8834206de6fa0a3b91eb6b21cbface08131c112109aab379d93ff",
+      "uso": {},
+      "respuesta_sustituida": false
+    }
+  },
+  {
+    "conversacion": 5,
+    "pregunta": "/sla 99.9 30 dias",
+    "respuesta": "Resultado: 43.2 min.\nFórmula: período × (100 − meta) / 100.",
+    "traza": {
+      "id": "971b3204f10f",
+      "fecha_utc": "2026-12-03T03:30:56.626552+00:00",
+      "route": "herramienta",
+      "kind": "presupuesto",
+      "reason": "Comando explícito de presupuesto.",
+      "fragmentos": [],
+      "ejemplos": [
+        "presupuesto-06",
+        "presupuesto-13"
+      ],
+      "herramienta": {
+        "operacion": "presupuesto",
+        "meta_porcentaje": "99.9",
+        "periodo_min": "43200",
+        "resultado": "43.2",
+        "unidad": "min",
+        "formula": "período × (100 − meta) / 100"
+      },
+      "modo": "vista_local",
+      "latencia_ms": 0,
+      "contexto_comun_sha256": "8dbcabe58b1270fd9d8099a49c1bd1fdb222a2cadb9865b8166dcbe5e0f89fe4",
+      "uso": {},
+      "respuesta_sustituida": false
+    }
+  },
+  {
+    "conversacion": 6,
+    "pregunta": "/uptime 15 min en 30 dias",
+    "respuesta": "Resultado: 99.965278 %.\nFórmula: 100 × (período − caída) / período.",
+    "traza": {
+      "id": "db5c751e0d76",
+      "fecha_utc": "2026-12-03T03:30:56.627553+00:00",
+      "route": "herramienta",
+      "kind": "medicion",
+      "reason": "Comando explícito de disponibilidad observada.",
+      "fragmentos": [],
+      "ejemplos": [
+        "medicion-07",
+        "medicion-08"
+      ],
+      "herramienta": {
+        "operacion": "medicion",
+        "caida_min": "15",
+        "periodo_min": "43200",
+        "resultado": "99.965278",
+        "unidad": "%",
+        "formula": "100 × (período − caída) / período"
+      },
+      "modo": "vista_local",
+      "latencia_ms": 0,
+      "contexto_comun_sha256": "561b604e4a9dbd989be04fef6383dca17a690b1994250bb2a52c602f60b80bdb",
+      "uso": {},
+      "respuesta_sustituida": false
+    }
+  },
+  {
+    "conversacion": 7,
+    "pregunta": "/sla 110 1 dia",
+    "respuesta": "La meta debe estar entre 0 y 100 % y el período debe ser positivo.",
+    "traza": {
+      "id": "1f615457e45f",
+      "fecha_utc": "2026-12-03T03:30:56.627553+00:00",
+      "route": "herramienta",
+      "kind": "presupuesto",
+      "reason": "Comando explícito de presupuesto.",
+      "fragmentos": [],
+      "ejemplos": [
+        "presupuesto-04",
+        "presupuesto-15"
+      ],
+      "herramienta": {
+        "error": "La meta debe estar entre 0 y 100 % y el período debe ser positivo."
+      },
+      "modo": "vista_local",
+      "latencia_ms": 0,
+      "contexto_comun_sha256": "86a85283265925049871d2ac11b18c93605b3b0c72fccec3230a21a9e6f06662",
+      "uso": {},
+      "respuesta_sustituida": false
+    }
+  },
+  {
+    "conversacion": 8,
+    "pregunta": "/uptime 17 min en 6 min",
+    "respuesta": "El período debe ser positivo y la caída debe estar entre 0 y el período.",
+    "traza": {
+      "id": "d0234bcb9456",
+      "fecha_utc": "2026-12-03T03:30:56.627553+00:00",
+      "route": "herramienta",
+      "kind": "medicion",
+      "reason": "Comando explícito de disponibilidad observada.",
+      "fragmentos": [],
+      "ejemplos": [
+        "medicion-12",
+        "medicion-08"
+      ],
+      "herramienta": {
+        "error": "El período debe ser positivo y la caída debe estar entre 0 y el período."
+      },
+      "modo": "vista_local",
+      "latencia_ms": 0,
+      "contexto_comun_sha256": "5826943e0f526ea21364ecf19e573b5c0600d5239279478040c77460fd1a7608",
+      "uso": {},
+      "respuesta_sustituida": false
+    }
+  },
+  {
+    "conversacion": 9,
+    "pregunta": "¿Qué son las cuatro señales doradas del monitoreo?",
+    "respuesta": "Las cuatro señales de monitoreo son latencia, tráfico, errores y saturación. La latencia es el tiempo para atender solicitudes, el tráfico cuantifica la demanda, los errores capturan fallos explícitos o implícitos y la saturación indica cuán cerca está un recurso de su capacidad. [senales]\n\nFuentes\n[senales] Google SRE Book — Monitoring Distributed Systems, The Four Golden Signals\nhttps://sre.google/sre-book/monitoring-distributed-systems/#xref_monitoring_golden-signals",
+    "traza": {
+      "id": "d1353b9ab05a",
+      "fecha_utc": "2026-12-03T03:30:56.628553+00:00",
+      "route": "rag",
+      "kind": "concepto",
+      "reason": "Consulta de contenido o solicitud fuera del corpus.",
+      "fragmentos": [
+        "senales",
+        "cajas"
+      ],
+      "ejemplos": [
+        "concepto-08",
+        "concepto-02"
+      ],
+      "herramienta": null,
+      "modo": "vista_local",
+      "latencia_ms": 0,
+      "contexto_comun_sha256": "a010852a82344e5e13746fcf5dcb798329085444daa0061cef960b9a283ca1f7",
+      "uso": {},
+      "respuesta_sustituida": false
+    }
+  },
+  {
+    "conversacion": 10,
+    "pregunta": "¿Por qué sigue en caché el registro DNS anterior?",
+    "respuesta": "El TTL de un registro DNS determina durante cuánto tiempo puede permanecer en caché antes de que se deba descartar y consultar de nuevo. Tras cambiar un registro, distintos resolvedores pueden seguir entregando el valor anterior hasta que venza el TTL de su copia. [dns-ttl]\n\nFuentes\n[dns-ttl] RFC 1034 — Domain Names, § 3.6 — Resource Records\nhttps://www.rfc-editor.org/rfc/rfc1034.html#section-3.6",
+    "traza": {
+      "id": "af29b5fdc398",
+      "fecha_utc": "2026-12-03T03:30:56.628553+00:00",
+      "route": "rag",
+      "kind": "concepto",
+      "reason": "Consulta de contenido o solicitud fuera del corpus.",
+      "fragmentos": [
+        "dns-ttl",
+        "dns"
+      ],
+      "ejemplos": [
+        "concepto-08",
+        "concepto-09"
+      ],
+      "herramienta": null,
+      "modo": "vista_local",
+      "latencia_ms": 0,
+      "contexto_comun_sha256": "e349908572f91d6f8c72e17f5fb9b8660ac06dadd487fb60ab44dc3f531c6c80",
+      "uso": {},
+      "respuesta_sustituida": false
+    }
+  }
+]

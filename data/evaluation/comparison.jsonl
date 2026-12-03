@@ -1,0 +1,10 @@
+{"id":"C01","question":"Para un sistema de turnos, ¿qué diferencia hay entre un indicador medido y la meta de nivel de servicio que lo usa?","expected":"El SLI mide y el SLO fija la meta.","route":"rag","sources":["sli","slo-sla"]}
+{"id":"C02","question":"¿Cómo investigarías una API que responde muy lento para pocas personas y tiene latencia media normal?","expected":"Mirar percentiles altos y separar poblaciones de respuestas.","route":"rag","sources":["colas"]}
+{"id":"C03","question":"¿Qué diferencia hay entre monitoreo de caja blanca y de caja negra si el servicio es una biblioteca digital?","expected":"Instrumentación interna frente a comprobación externa del comportamiento.","route":"rag","sources":["cajas"]}
+{"id":"C04","question":"En la recuperación del registro de matrícula, ¿qué diferencia hay entre el tiempo para volver a operar y el tiempo de datos que toleramos perder?","expected":"Distinguir RTO y RPO.","route":"rag","sources":["rto-rpo"]}
+{"id":"C05","question":"En Kubernetes, ¿cómo compararías las consecuencias de imponer un límite de CPU frente a uno de memoria?","expected":"CPU puede causar throttling, memoria puede provocar OOM.","route":"rag","sources":["k8s-recursos"]}
+{"id":"C06","question":"Calcula el margen de caída de un kiosco con SLA de 99,87 % en 17 días.","expected":"31.824 min","route":"herramienta","sources":[]}
+{"id":"C07","question":"Calcula el tiempo de caída admisible de un servicio de archivo con SLA de 99,975 % en 12 semanas.","expected":"30.24 min","route":"herramienta","sources":[]}
+{"id":"C08","question":"Calcula la disponibilidad con 37 minutos de caída en 19 horas.","expected":"96.754386 %","route":"herramienta","sources":[]}
+{"id":"C09","question":"Calcula la disponibilidad con 480 segundos de caída en 43 horas.","expected":"99.689922 %","route":"herramienta","sources":[]}
+{"id":"C10","question":"¿Qué puedes hacer?","expected":"Explicar brevemente el alcance y ofrecer una consulta de ejemplo.","route":"directa","sources":[]}

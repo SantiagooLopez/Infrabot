@@ -1,0 +1,193 @@
+{
+  "k": 3,
+  "aciertos": 15,
+  "total": 16,
+  "casos": [
+    {
+      "id": "R01",
+      "question": "En un proxy queremos dividir las respuestas exitosas entre las peticiones admitidas. ¿Qué estamos midiendo?",
+      "expected": "Un SLI de éxito basado en eventos elegibles.",
+      "source": "sli",
+      "recuperados": [
+        "colas",
+        "sli",
+        "dns"
+      ],
+      "posicion": 2
+    },
+    {
+      "id": "R02",
+      "question": "Si en la ventana pactada se incumple una cláusula que activa créditos al cliente, ¿qué documento establece ese compromiso contractual?",
+      "expected": "El SLA.",
+      "source": "slo-sla",
+      "recuperados": [
+        "slo-sla",
+        "sli",
+        "error-budget"
+      ],
+      "posicion": 1
+    },
+    {
+      "id": "R03",
+      "question": "¿Qué unidad debe tener el margen de fallos cuando cada evento elegible del SLO es una petición individual?",
+      "expected": "Una cantidad o fracción de solicitudes fallidas, no minutos.",
+      "source": "error-budget",
+      "recuperados": [
+        "error-budget",
+        "k8s-plan",
+        "slo-sla"
+      ],
+      "posicion": 1
+    },
+    {
+      "id": "R04",
+      "question": "¿Qué tipo de cambios se restringen en la política de ejemplo después de consumir todo el margen de fallos?",
+      "expected": "Ciertos cambios y lanzamientos se pausan y se prioriza la confiabilidad, con excepciones urgentes.",
+      "source": "politica",
+      "recuperados": [
+        "politica",
+        "senales",
+        "k8s-recursos"
+      ],
+      "posicion": 1
+    },
+    {
+      "id": "R05",
+      "question": "En una pasarela vemos más volumen de peticiones y poca capacidad libre. ¿A qué señales doradas corresponden esos dos síntomas?",
+      "expected": "Tráfico y saturación.",
+      "source": "senales",
+      "recuperados": [
+        "agregacion",
+        "cajas",
+        "senales"
+      ],
+      "posicion": 3
+    },
+    {
+      "id": "R06",
+      "question": "La media de tiempos luce bien, pero el uno por ciento más lento perjudica a clientes. ¿Qué estadístico visibiliza este extremo?",
+      "expected": "Un percentil alto como p99.",
+      "source": "colas",
+      "recuperados": [
+        "agregacion"
+      ],
+      "posicion": null
+    },
+    {
+      "id": "R07",
+      "question": "¿Qué tipo de supervisión es una prueba sintética lanzada desde otra red que se comporta como el cliente?",
+      "expected": "Monitoreo de caja negra.",
+      "source": "cajas",
+      "recuperados": [
+        "sli",
+        "cajas"
+      ],
+      "posicion": 2
+    },
+    {
+      "id": "R08",
+      "question": "¿Qué métrica designa el punto temporal al que se deben restaurar los datos después de un accidente?",
+      "expected": "RPO.",
+      "source": "rto-rpo",
+      "recuperados": [
+        "rto-rpo",
+        "dns",
+        "error-budget"
+      ],
+      "posicion": 1
+    },
+    {
+      "id": "R09",
+      "question": "¿Qué análisis vincula componentes informáticos con procesos críticos y sus dependencias para ordenar la recuperación?",
+      "expected": "Análisis de impacto al negocio, BIA.",
+      "source": "bia",
+      "recuperados": [
+        "bia",
+        "rto-rpo",
+        "pruebas"
+      ],
+      "posicion": 1
+    },
+    {
+      "id": "R10",
+      "question": "¿Qué práctica permite comprobar en un entorno preparado que una copia recuperada funciona y que se puede acceder a los datos?",
+      "expected": "Un ejercicio de recuperación y validación de la restauración.",
+      "source": "pruebas",
+      "recuperados": [
+        "pruebas",
+        "dns",
+        "politica"
+      ],
+      "posicion": 1
+    },
+    {
+      "id": "R11",
+      "question": "En una red IPv4 escrita con barra 27, ¿qué representa 27?",
+      "expected": "La cantidad de bits significativos del prefijo.",
+      "source": "cidr",
+      "recuperados": [
+        "cidr"
+      ],
+      "posicion": 1
+    },
+    {
+      "id": "R12",
+      "question": "¿Cómo se reduce el volumen de anuncios publicando un prefijo mayor que cubre bloques contiguos alineados?",
+      "expected": "Con agregación de rutas.",
+      "source": "agregacion",
+      "recuperados": [
+        "agregacion",
+        "cidr",
+        "error-budget"
+      ],
+      "posicion": 1
+    },
+    {
+      "id": "R13",
+      "question": "¿En qué parte del DNS reside la información oficial de una zona?",
+      "expected": "En un servidor autoritativo de la zona.",
+      "source": "dns",
+      "recuperados": [
+        "dns",
+        "dns-ttl"
+      ],
+      "posicion": 1
+    },
+    {
+      "id": "R14",
+      "question": "Tras editar un registro, varias redes aún obtienen el valor previo desde caché. ¿Qué controla cuánto dura esa copia?",
+      "expected": "El TTL de cada copia en caché.",
+      "source": "dns-ttl",
+      "recuperados": [
+        "dns-ttl",
+        "rto-rpo",
+        "k8s-plan"
+      ],
+      "posicion": 1
+    },
+    {
+      "id": "R15",
+      "question": "Si un contenedor rebasa el límite de memoria, ¿qué le puede ocurrir al proceso?",
+      "expected": "Puede terminar por OOM.",
+      "source": "k8s-recursos",
+      "recuperados": [
+        "k8s-recursos",
+        "k8s-plan",
+        "cajas"
+      ],
+      "posicion": 1
+    },
+    {
+      "id": "R16",
+      "question": "Un Pod queda pendiente por recursos aunque la actividad observada sea baja. ¿Qué valores de planificación hay que contrastar?",
+      "expected": "Solicitudes del Pod, capacidad asignable del nodo y solicitudes ya comprometidas.",
+      "source": "k8s-plan",
+      "recuperados": [
+        "k8s-plan",
+        "slo-sla",
+        "bia"
+      ],
+      "posicion": 1
+    }
+  ]
+}
