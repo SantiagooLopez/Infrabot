@@ -86,6 +86,8 @@ Tras revisar las veinte respuestas con la rúbrica, llena `evaluacion_manual` co
 
 ## Publicación y VPS
 
+La [evidencia del despliegue en AWS EC2](evidence/despliegue-ec2.md) incluye el estado de Docker Compose, las pruebas desde el contenedor y tres trazas del chat de Telegram.
+
 Crea un repositorio vacío en GitHub. Si es privado, comparte el acceso con la profesora. Desde el proyecto local, comprueba que `.env` esté excluido con `git check-ignore .env` y revisa los archivos que vas a confirmar con `git status --short`.
 
 ```powershell
