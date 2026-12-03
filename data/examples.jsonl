@@ -98,3 +98,9 @@
 {"id":"directa-13","kind":"directa","question":"Ok","answer":"Entendido."}
 {"id":"directa-14","kind":"directa","question":"Listo","answer":"Cuando quieras, envíame tu consulta."}
 {"id":"directa-15","kind":"directa","question":"Hasta luego","answer":"Hasta luego."}
+{"id":"recuperacion-01","kind":"recuperacion","question":"/rpo 45 | 2026-09-12T08:00Z | 2026-09-12T07:10Z, 2026-09-12T07:30Z","answer":"Cumple. El punto validado de las 07:30 UTC es el más reciente utilizable. La brecha es de 30 min frente a un objetivo de 45 min."}
+{"id":"recuperacion-02","kind":"recuperacion","question":"/rpo 25 | 2026-10-07T18:00Z | 2026-10-07T17:20Z","answer":"No cumple. El punto validado de las 17:20 UTC deja un intervalo de 40 min. Supera el objetivo de 25 min por 15 min."}
+{"id":"recuperacion-03","kind":"recuperacion","question":"/rpo 20 | 2026-08-22T11:00-05:00 | 2026-08-22T16:12Z, 2026-08-22T15:45Z","answer":"Cumple. Se descarta el punto posterior al incidente. El punto validado de las 15:45 UTC queda a 15 min, dentro del RPO de 20 min."}
+{"id":"recuperacion-04","kind":"recuperacion","question":"/rpo 0 | 2026-07-16T20:00Z | 2026-07-16T15:00-05:00","answer":"Cumple. Las dos horas representan el mismo instante en UTC. El intervalo y el RPO son de 0 min."}
+{"id":"recuperacion-05","kind":"recuperacion","question":"/rpo 60 | 2026-11-10T03:00Z | 2026-11-10T03:15Z","answer":"El punto indicado es posterior al incidente. Pide un punto validado anterior o simultáneo antes de emitir un veredicto."}
+{"id":"recuperacion-06","kind":"recuperacion","question":"/rpo 90 | 2026-06-03T05:00 | 2026-06-03T04:50Z","answer":"Pide una zona horaria explícita para la fecha del incidente antes de comparar las horas."}

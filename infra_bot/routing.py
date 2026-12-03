@@ -56,6 +56,8 @@ def classify(question, *, legacy=False):
         return Decision("herramienta", "presupuesto", "Comando explícito de presupuesto.")
     if text == "/uptime" or text.startswith("/uptime "):
         return Decision("herramienta", "medicion", "Comando explícito de disponibilidad observada.")
+    if re.match(r"^/rpo(?:@\w+)?(?:\s|$)", text):
+        return Decision("herramienta", "recuperacion", "Comando explícito para verificar el RPO.")
 
     duration_count = len(TIME.findall(text))
     has_percentage = PERCENT.search(text)

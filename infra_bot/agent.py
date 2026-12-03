@@ -9,6 +9,7 @@ from time import perf_counter
 
 from .calculator import calculate
 from .gateway import ROOT
+from .recovery import verify_recovery
 from .retrieval import Corpus, tokens
 from .routing import Decision, classify
 
@@ -47,7 +48,11 @@ class Agent:
     def prepare(self, question, *, legacy=False):
         decision = classify(question, legacy=legacy)
         chunks = self.corpus.search(question, TOP_K) if decision.route == "rag" else []
-        tool = calculate(question, decision.kind) if decision.route == "herramienta" else None
+        tool = None
+        if decision.kind == "recuperacion":
+            tool = verify_recovery(question)
+        elif decision.route == "herramienta":
+            tool = calculate(question, decision.kind)
         return Prepared(question, decision, chunks, tool)
 
     def select(self, prepared):
@@ -64,6 +69,11 @@ class Agent:
             "pregunta": prepared.question, "ruta": prepared.decision.route,
             "tipo": prepared.decision.kind, "fragmentos": prepared.chunks, "herramienta": prepared.tool,
         }
+        if prepared.decision.kind == "recuperacion":
+            context["instruccion_del_tipo"] = (
+                "Indica si cumple, el punto elegido en UTC, el intervalo en minutos y el objetivo. "
+                "Si no cumple, explica cuánto excede el objetivo. Aclara que se usan puntos ya validados."
+            )
         common_hash = hashlib.sha256(json.dumps(context, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
         prompt = json.dumps({**context, "ejemplos": examples}, ensure_ascii=False)
         started = perf_counter()
@@ -84,10 +94,19 @@ class Agent:
     @staticmethod
     def preview(prepared):
         if prepared.decision.route == "directa":
-            return "Puedo responder sobre infraestructura y calcular disponibilidad. Prueba /sla 99.9 30 dias."
+            return "Puedo responder sobre infraestructura, calcular disponibilidad y verificar el RPO. Prueba /rpo."
         if prepared.tool is not None:
             if "error" in prepared.tool:
                 return prepared.tool["error"]
+            if prepared.decision.kind == "recuperacion":
+                tool = prepared.tool
+                status = "Cumple" if tool["cumple"] else "No cumple"
+                return (
+                    f'{status} el RPO de {tool["objetivo_min"]} min. '
+                    f'Intervalo recuperable: {tool["resultado"]} min. '
+                    f'Punto validado: {tool["punto_recuperacion_utc"]}. '
+                    f'Exceso: {tool["exceso_min"]} min.'
+                )
             return (
                 f'Resultado: {prepared.tool["resultado"]} {prepared.tool["unidad"]}.\n'
                 f'Fórmula: {prepared.tool["formula"]}.'

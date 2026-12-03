@@ -4,6 +4,7 @@ from unittest.mock import Mock, patch
 
 from infra_bot.agent import Agent, ROOT, read_jsonl
 from infra_bot.calculator import calculate
+from infra_bot.recovery import verify_recovery
 from infra_bot.routing import classify
 from infra_bot.telegram import Telegram
 
@@ -75,6 +76,38 @@ class AgentTest(unittest.TestCase):
         self.assertIn("error", calculate("/sla -1 1 h", "presupuesto"))
         self.assertIn("error", calculate("/sla 99 3 meses", "presupuesto"))
         self.assertIn("error", calculate("/sla 99 6 meses y 2 dias", "presupuesto"))
+
+    def test_recovery_dispatch_and_point_selection(self):
+        prepared = self.agent.prepare(
+            "/rpo@infrabot 30 | 2026-12-02T10:00-05:00 | "
+            "2026-12-02T15:05Z, 2026-12-02T09:39-05:00, 2026-12-02T14:30Z"
+        )
+        self.assertEqual((prepared.decision.route, prepared.decision.kind), ("herramienta", "recuperacion"))
+        self.assertEqual(prepared.tool["punto_recuperacion_utc"], "2026-12-02T14:39:00+00:00")
+        self.assertEqual(prepared.tool["puntos_posteriores"], 1)
+        self.assertEqual(prepared.tool["resultado"], "21")
+        self.assertTrue(prepared.tool["cumple"])
+        self.assertEqual(classify("¿Qué es el RPO?").route, "rag")
+        self.assertEqual(len(self.agent.select(prepared)), 2)
+        self.assertIn("Cumple", self.agent.preview(prepared))
+
+    def test_recovery_edge_cases(self):
+        at_limit = verify_recovery("/rpo 30 | 2026-12-02T15:00Z | 2026-12-02T14:30Z")
+        self.assertTrue(at_limit["cumple"])
+        beyond = verify_recovery("/rpo 30 | 2026-12-02T15:00:01Z | 2026-12-02T14:30Z")
+        self.assertFalse(beyond["cumple"])
+        self.assertEqual(beyond["exceso_min"], "0.016667")
+        invalid = (
+            "/rpo",
+            "/rpo -1 | 2026-12-02T15:00Z | 2026-12-02T14:55Z",
+            "/rpo 20 | 2026-12-02T15:00 | 2026-12-02T14:55Z",
+            "/rpo 20 | 2026-12-02T15:00+00:99 | 2026-12-02T14:55Z",
+            "/rpo 20 | 2026-12-02T15:00Z | 2026-12-02T15:05Z",
+            "/rpo 20 | 2026-12-02T15:00Z | ",
+        )
+        for question in invalid:
+            with self.subTest(question=question):
+                self.assertIn("error", verify_recovery(question))
 
     @patch("infra_bot.telegram.write_trace")
     @patch.dict("os.environ", {"TELEGRAM_BOT_TOKEN": "123:test", "TELEGRAM_ALLOWED_USERS": "72"})
